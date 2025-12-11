@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volante Evento Académico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* CORE SETUP */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f1f5f9;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px 0;
+}
+
+.slide-container {
+  background-color: #fff;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  height: 720px;
+  width: 1280px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  /* Font defaults */
+  font-family: 'Open Sans', sans-serif;
+  color: #334155;
+}
+
+/* TYPOGRAPHY */
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* BLEED IMAGE LAYOUT SPECIFIC */
+.slide-container.bleed-image-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* Mandatory 50/50 split */
+  align-items: start; /* Mandatory alignment */
+  gap: 0; /* Removing gap for seamless look */
+  padding: 0;
+}
+
+/* LEFT SIDE: CONTENT */
+.content-container {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #fff;
+  height: 100%;
+  /* Padding superior muy reducido para subir el contenido */
+  padding: 30px 60px 60px 60px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+
+/* New styles for logos and updated speaker photo */
+.logo-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px; /* Reducido a 5px para compactar */
+  padding-bottom: 5px; 
+  border-bottom: 1px solid #334155;
+}
+
+/* General style for images in the logo bar - using the composite image file */
+.logo-bar .logo-img {
+  height: 40px; /* Reducido de 50px a 40px */
+  object-fit: contain;
+}
+
+
+/* Decorative Accent */
+.content-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  background-color: #fbbf24; /* Gold accent */
+}
+
+.event-tag {
+  background-color: #fbbf24;
+  color: #0f172a;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  margin-bottom: 10px; /* Reducido a 10px para compactar */
+  display: inline-block;
+}
+
+.main-title {
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0px; /* Eliminado el margen inferior */
+}
+
+.main-title span {
+  color: #fbbf24;
+}
+
+.subtitle {
+  font-size: 24px;
+  font-weight: 400;
+  color: #cbd5e1;
+  margin-top: 15px; /* Agregado un pequeño margen superior para separación */
+  margin-bottom: 15px; /* Mantenido para separación con la grilla de detalles */
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+
+/* Event Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px 24px;
+  margin-bottom: 30px; /* Reducido para compactar detalles */
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+}
+
+.icon-box {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbbf24;
+  font-size: 18px;
+  margin-right: 16px;
+}
+
+.detail-text strong {
+  display: block;
+  font-size: 14px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detail-text span {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Speaker Section */
+.speaker-box {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #38bdf8; /* Light blue accent */
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  display: flex; 
+  align-items: center;
+  gap: 20px;
+}
+
+.speaker-photo-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 4px solid #38bdf8;
+}
+
+.speaker-photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Centrar la foto del ponente */
+  object-position: center center; 
+}
+
+.speaker-info {
+    flex-grow: 1;
+}
+
+.speaker-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #38bdf8;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.speaker-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* LLM Button Style */
+.tts-button {
+    background-color: #facc15;
+    color: #1f2937;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 9999px; /* Full rounded pill */
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tts-button:hover {
+    background-color: #eab308;
+    transform: scale(1.05);
+}
+
+.tts-button:disabled {
+    background-color: #64748b;
+    cursor: not-allowed;
+    color: #cbd5e1;
+}
+
+
+.speaker-role {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* Requirement Highlight */
+.requirement-badge {
+  margin-top: 30px;
+  background-color: #ef4444; /* Alert Red */
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* Message Box */
+#message-box {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+    min-height: 40px;
+    opacity: 0; /* Ahora inicia oculto */
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* RIGHT SIDE: IMAGE */
+.image-container {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  background-color: #f1f5f9; /* Light background for the screenshot */
+}
+
+/* Style to ensure the main screenshot fits entirely and is centered */
+img.bleed-image-side {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 720px; 
+  object-fit: contain; /* Cambiado de 'cover' a 'contain' para que se vea completo */
+  object-position: center center; /* Centrado */
+}
+
+/* Removing the watermark as the logo is now on the left */
+.image-overlay {
+  display: none;
+}
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Flyer Design -->
+<div class="slide-container bleed-image-layout" id="slide1">
+    
+    <!-- Left Column: Content -->
+    <div class="content-container">
+        
+        <!-- Logos Section -->
+        <div class="logo-bar">
+            <!-- UTEA Logo -->
+            <img class="logo-img" style="width: 130px; height: auto;" 
+                 src="https://cusco.utea.edu.pe/wp-content/uploads/2019/10/Logo-UTEA.png" 
+                 alt="Logo UTEA">
+            <!-- Turnitin Logo -->
+            <img class="logo-img" style="width: 100px; height: auto;" 
+                 src="https://images.seeklogo.com/logo-png/46/1/turnitin-logo-png_seeklogo-469506.png" 
+                 alt="Logo Turnitin">
+        </div>
+
+        <div class="event-tag">Capacitación Académica</div>
+        
+        <h1 class="main-title">Control de Similitud en <span>Tesis de Grado</span></h1>
+        <p class="subtitle">Mediante la Plataforma Turnitin</p>
+        
+        <div class="details-grid">
+            <div class="detail-item">
+                <div class="icon-box"><i class="fa-regular fa-calendar"></i></div>
+                <div class="detail-text">
+                    <strong>Fecha</strong>
+                    <span>12 de Diciembre, 2025</span>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <div class="icon-box"><i class="fa-regular fa-clock"></i></div>
+                <div class="detail-text">
+                    <strong>Hora</strong>
+                    <span>11:30 AM - 12:50 PM</span>
+                </div>
+            </div>
+            
+            <div class="detail-item" style="grid-column: 1 / -1;">
+                <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="detail-text">
+                    <strong>Lugar</strong>
+                    <span>Auditorio de la UTEA</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="speaker-box">
+            <!-- Speaker Photo -->
+            <div class="speaker-photo-wrapper">
+                <img src="https://ctivitae.concytec.gob.pe/appDirectorioCTI/UploadFotoPath.do?tipo=visualizar_archivo&id_investigador=115292&ruta=/documents/docInvestigadores/115292/imagenes/yury.jpg&content_type=image/jpeg" 
+                     alt="Foto del Ponente">
+            </div>
+
+            <div class="speaker-info">
+                <div class="speaker-label">Ponente</div>
+                <div class="speaker-name">
+                    Yury Limachi Cartolin
+                    <button id="tts-btn" class="tts-button" onclick="generateSpeech()">
+                        <i class="fa-solid fa-microphone-lines"></i> Introducción ✨
+                    </button>
+                </div>
+                <div class="speaker-role">Coordinador de investigación de la filial Andahuaylas</div>
+            </div>
+        </div>
+        
+        <!-- Sección de mensajes eliminada, ahora se controla la visibilidad desde JS/CSS -->
+        <div id="message-box" style="margin-top: 20px;"></div>
+
+
+        <div class="requirement-badge">
+            <i class="fa-solid fa-laptop"></i> Importante: Traer Portátil
+        </div>
+    </div>
+
+    <!-- Right Column: Image (Turnitin AI Detection Screenshot) -->
+    <div class="image-container">
+        <img 
+            class="bleed-image-side" 
+            src="https://www.turnitindetector.com/images/turnitin/use-pt-1.png" 
+            alt="Captura de pantalla de la detección de IA de Turnitin"
+        >
+        <div class="image-overlay"></div>
+    </div>
+
+</div>
+
+<script>
+    const apiKey = ""; // API Key provided by the environment
+    const ttsButton = document.getElementById('tts-btn');
+    const messageBox = document.getElementById('message-box');
+
+    // Utility function to convert Base64 string to ArrayBuffer
+    function base64ToArrayBuffer(base64) {
+        const binaryString = atob(base64);
+        const len = binaryString.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+            bytes[i] = binaryString.charCodeAt(i);
+        }
+        return bytes.buffer;
+    }
+
+    // Utility function to convert PCM audio data to WAV Blob
+    function pcmToWav(pcm16, sampleRate = 24000) {
+        const numChannels = 1;
+        const bytesPerSample = 2; // Int16
+        const byteRate = numChannels * sampleRate * bytesPerSample;
+        const blockAlign = numChannels * bytesPerSample;
+        const dataSize = pcm16.length * bytesPerSample;
+
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+        let offset = 0;
+
+        /* RIFF identifier */
+        writeString(view, offset, 'RIFF'); offset += 4;
+        /* file length */
+        view.setUint32(offset, 36 + dataSize, true); offset += 4;
+        /* RIFF type */
+        writeString(view, offset, 'WAVE'); offset += 4;
+        /* format chunk identifier */
+        writeString(view, offset, 'fmt '); offset += 4;
+        /* format chunk length */
+        view.setUint32(offset, 16, true); offset += 4;
+        /* sample format (raw) */
+        view.setUint16(offset, 1, true); offset += 2;
+        /* channel count */
+        view.setUint16(offset, numChannels, true); offset += 2;
+        /* sample rate */
+        view.setUint32(offset, sampleRate, true); offset += 4;
+        /* byte rate (keys) */
+        view.setUint32(offset, byteRate, true); offset += 4;
+        /* block align (keys) */
+        view.setUint16(offset, blockAlign, true); offset += 2;
+        /* bits per sample */
+        view.setUint16(offset, 16, true); offset += 2;
+        /* data chunk identifier */
+        writeString(view, offset, 'data'); offset += 4;
+        /* data chunk length */
+        view.setUint32(offset, dataSize, true); offset += 4;
+
+        // Write PCM data
+        for (let i = 0; i < pcm16.length; i++) {
+            view.setInt16(offset, pcm16[i], true);
+            offset += bytesPerSample;
+        }
+
+        return new Blob([buffer], { type: 'audio/wav' });
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+    }
+
+    // Utility for retrying fetch calls
+    async function fetchWithRetry(url, options, maxRetries = 5) {
+        let error = null;
+        for (let i = 0; i < maxRetries; i++) {
+            try {
+                const response = await fetch(url, options);
+                if (response.status === 429) { // Too many requests
+                    throw new Error('Rate limit exceeded');
+                }
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response;
+            } catch (e) {
+                error = e;
+                if (e.message !== 'Rate limit exceeded' && i < maxRetries - 1) {
+                    const delay = Math.pow(2, i) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                } else if (e.message === 'Rate limit exceeded') {
+                    // Specific handling for rate limiting if needed
+                    break;
+                }
+            }
+        }
+        console.error("Fetch failed after max retries:", error);
+        throw error;
+    }
+
+    // Main function to call Gemini TTS API
+    async function generateSpeech() {
+        // Voice: Kore (Firm tone)
+        const ttsText = "El coordinador de investigación de la filial Andahuaylas, Yury Limachi Cartolin, dará una presentación sobre el Control de Similitud en Tesis de Grado mediante la Plataforma Turnitin. ¡Prepara tu portátil para este evento académico!";
+        
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{
+                parts: [{ text: `Say in a clear, informative voice: ${ttsText}` }]
+            }],
+            generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                    voiceConfig: {
+                        prebuiltVoiceConfig: { voiceName: "Kore" }
+                    }
+                }
+            },
+        };
+
+        ttsButton.disabled = true;
+        ttsButton.innerHTML = '<i class="fa-solid fa-hourglass-half fa-spin"></i> Generando Audio...';
+        showMessage("Generando audio de presentación... Por favor, espera.");
+
+        try {
+            const response = await fetchWithRetry(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            
+            const result = await response.json();
+            
+            const part = result?.candidates?.[0]?.content?.parts?.[0];
+            const audioData = part?.inlineData?.data;
+            const mimeType = part?.inlineData?.mimeType;
+
+            if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                // MimeType for PCM is typically 'audio/L16;rate=24000;channels=1'
+                const rateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                
+                const pcmData = base64ToArrayBuffer(audioData);
+                const pcm16 = new Int16Array(pcmData);
+                
+                const wavBlob = pcmToWav(pcm16, sampleRate);
+                const audioUrl = URL.createObjectURL(wavBlob);
+                
+                const audio = new Audio(audioUrl);
+                audio.play();
+                showMessage("¡Reproduciendo introducción del ponente! Escucha atentamente.");
+
+                audio.onended = () => {
+                    showMessage("Audio completado. Presiona de nuevo para repetir.");
+                };
+            } else {
+                showMessage("Error: No se pudo generar el audio. Revisa la consola para más detalles.", true);
+                console.error("API response missing audio data or unexpected format:", result);
+            }
+
+        } catch (error) {
+            showMessage("Error al contactar con la IA para generar el audio.", true);
+            console.error("TTS API Error:", error);
+        } finally {
+            ttsButton.disabled = false;
+            ttsButton.innerHTML = '<i class="fa-solid fa-microphone-lines"></i> Introducción ✨';
+        }
+    }
+    
+    // Function to handle custom message display
+    function showMessage(text, isError = false) {
+        // Since the message box exists, we update its content and visibility
+        if (messageBox) {
+            messageBox.textContent = text;
+            messageBox.style.opacity = '1';
+            messageBox.style.backgroundColor = isError ? '#ef4444' : '#3b82f6';
+        } else {
+            // Fallback: log to console if the box was somehow removed
+            console.log(`[Status: ${isError ? 'ERROR' : 'INFO'}] ${text}`);
+        }
+    }
+    
+    // Se elimina el bloque window.onload que configuraba el mensaje inicial.
+
+</script>
+
+</body>
+</html>
